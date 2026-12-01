@@ -8,14 +8,23 @@ The CIC donates any money leftover to charity (probably based on the charities w
 Anyone wanting royalties or credit corrections after Jan 1 talks to the LLC
 
 == NOVEMBER ==
-  - Add Expansion credits
-  - start trying to update payment info to see if there's blockers
-  - Make paypal account for LLC
+  - ✅ Add Expansion credits
+  - ✅ start trying to update payment info to see if there's blockers
+  - ✅ Make paypal account for LLC
+  - Recompute splits/chits and figure out how much is actually owed
+    - ✅ tracks
+    - ✅ albums
+    - ✅ merch
+  - Gut check calculations with one or two artists, looking at revenue for product, split, and payed out
+  - look at how bad overpayments sit
+  - mark beacon as paid up
+  - compare aggregate revenues to aggregate royalties
 
 == DEC 1 ==
-  - issue payouts for any outstanding money: Bandcamp, DistroKid, Patreon
-  - update bank account: Bandcamp, DistroKid, Patreon
-  - Generate latest sales reports and update
+  - ✅ issue payouts for any outstanding money: Bandcamp, DistroKid, Patreon
+  - ✅ update bank account: Bandcamp, DistroKid, Patreon
+  - ✅ Generate latest sales reports and update
+  - Recompute all chits
 
 == EARLY DEC ==
   - Script to update/confirm data with spreadsheet
