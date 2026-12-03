@@ -15,27 +15,33 @@ Anyone wanting royalties or credit corrections after Jan 1 talks to the LLC
     - ✅ tracks
     - ✅ albums
     - ✅ merch
-  - Gut check calculations with one or two artists, looking at revenue for product, split, and payed out
-  - look at how bad overpayments sit
+  - ✅ Gut check calculations with one or two artists, looking at revenue for product, split, and payed out
+  - ✅ look at how bad overpayments sit
   - mark beacon as paid up
-  - compare aggregate revenues to aggregate royalties
+  - ✅ compare aggregate revenues to aggregate royalties
 
 == DEC 1 ==
   - ✅ issue payouts for any outstanding money: Bandcamp, DistroKid, Patreon
   - ✅ update bank account: Bandcamp, DistroKid, Patreon
   - ✅ Generate latest sales reports and update
-  - Recompute all chits
+  - ✅ Recompute all chits
+  - $20K in paypal, $6K on the way
+  - How much do we owe:
+      $29,970.63 outstanding to artists
+      $6,869.26 outstanding to charities
+      $27,822.62 outstanding to artists with a paypal account
+      $23,845.98 excluding Beacon as negotiated
+      $20,534.61 outstanding to artists with a paypal account that has been confirmed during the contacting process
 
 == EARLY DEC ==
   - Script to update/confirm data with spreadsheet
-  - Correct splits and recompute chits
   - code script to generate payments
-  - compare payments to whats in the bank - hope there's enough? Maybe personal donate the difference
+
 
 
 == EARLY NEXT YEAR ==
-  - remove promises of tapes and shirts from patreon
-  - Reach out to patreon members, confirming they want to continue to donate
+  - ✅ remove promises of tapes and shirts from patreon
+  - ✅ Reach out to patreon members, confirming they want to continue to donate
   - set up meeting with admin + community teams to talk about future
   - Do taxes for LLC
   - wind down CIC

@@ -26,7 +26,11 @@ class ChitComputer
   end
 
   def self.recompute_all!
-    ChitComputer.new.all.upsert!
+    ActiveRecord::Base.transaction do
+      Chit.delete_all
+      RenderedService.find_each { |rs| recompute_for_service_rendered!(rs) }
+      Product.each_product { |p| recompute_for_product_splits!(p) }
+    end
   end
 
   def compute_sale(sale)
@@ -88,14 +92,6 @@ class ChitComputer
     payee.splits.find_each do |split|
       compute_product_splits(split.product)
     end
-    self
-  end
-
-  def all
-    remove(Chit.all)
-    @all_deleted = true
-    RenderedService.find_each { |rs| compute_service_rendered(rs) }
-    Product.each_product { |p| compute_product_splits(p) }
     self
   end
 
