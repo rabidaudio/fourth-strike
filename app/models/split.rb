@@ -37,6 +37,18 @@ class Split < ApplicationRecord
 
   validates :value, numericality: { greater_than_or_equal_to: 1 }
 
+  after_create do |split|
+    Chit.recompute_for_product_splits!(split.product)
+  end
+
+  after_update do |split|
+    Chit.recompute_for_product_splits!(split.product)
+  end
+
+  after_destroy do |split|
+    Chit.recompute_for_product_splits!(split.product)
+  end
+
   def to_percentage_string
     decimal = value.to_f / product.splits.sum(:value)
     "#{(decimal * 100).round(2)}%"

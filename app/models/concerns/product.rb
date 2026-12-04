@@ -30,12 +30,16 @@ module Product
     [Album, Track, Merch].each { |c| c.find_each(&) }
   end
 
-  def each_sale(&)
-    bandcamp_sales.find_each(&)
-    bandcamp_pledges.find_each(&)
-    distrokid_sales.find_each(&)
-    iam8bit_sales.find_each(&)
-    patreon_sales.find_each(&)
+  def each_sale
+    Enumerator.new do |yielder|
+      bandcamp_sales.find_each { |v| yielder << v }
+      bandcamp_pledges.find_each { |v| yielder << v }
+      distrokid_sales.find_each { |v| yielder << v }
+      iam8bit_sales.find_each { |v| yielder << v }
+      patreon_sales.find_each { |v| yielder << v }
+    end.tap do |e|
+      e.each { |v| yield v } if block_given?
+    end
   end
 
   # Returns a hash mapping payees to a fractional split of funds (0,1]
