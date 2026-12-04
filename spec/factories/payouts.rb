@@ -7,11 +7,14 @@
 #  id                    :integer          not null, primary key
 #  amount_cents          :integer          default(0), not null
 #  amount_currency       :string           default("USD"), not null
+#  fee_cents             :integer          default(0), not null
+#  fee_currency          :string           default("USD"), not null
 #  note                  :text
 #  paid_at               :datetime
 #  created_at            :datetime         not null
 #  updated_at            :datetime         not null
 #  payee_id              :integer          not null
+#  paypal_batch_id       :string
 #  paypal_transaction_id :string
 #
 # Indexes

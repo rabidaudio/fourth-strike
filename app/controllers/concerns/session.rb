@@ -72,10 +72,16 @@ module Session
 
   private
 
+  def basic_auth
+    client_id = ENV.fetch('DISCORD_CLIENT_ID', Rails.application.credentials.dig(:discord, :client_id))
+    client_secret = ENV.fetch('DISCORD_CLIENT_SECRET', Rails.application.credentials.dig(:discord, :client_secret))
+    { user: client_id, pass: client_secret }
+  end
+
   # Refresh the access token so they don't have to log in again, and update the stored session
   def refresh_token!
     res = HTTP
-          .basic_auth(user: ENV.fetch('DISCORD_CLIENT_ID', nil), pass: ENV.fetch('DISCORD_CLIENT_SECRET', nil))
+          .basic_auth(basic_auth)
           .post('https://discord.com/api/v10/oauth2/token', form: {
                   grant_type: 'refresh_token',
                   refresh_token: @current_user.refresh_token

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_08_12_160951) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_04_190259) do
   create_table "admins", force: :cascade do |t|
     t.string "discord_handle", null: false
     t.datetime "granted_at"
@@ -268,6 +268,9 @@ ActiveRecord::Schema[8.0].define(version: 2026_08_12_160951) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.text "note"
+    t.integer "fee_cents", default: 0, null: false
+    t.string "fee_currency", default: "USD", null: false
+    t.string "paypal_batch_id"
     t.index ["payee_id"], name: "index_payouts_on_payee_id"
   end
 
