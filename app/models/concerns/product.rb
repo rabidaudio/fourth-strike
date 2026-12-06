@@ -26,19 +26,26 @@ module Product
     base.scope :without_splits, -> { where.missing(:splits) }
   end
 
-  def self.each_product(&)
-    [Album, Track, Merch].each { |c| c.find_each(&) }
+  def self.each_product(&block)
+    Enumerator.new do |yielder|
+      [Album, Track, Merch].each do |c|
+        c.find_each { |v| yielder << v }
+      end
+    end.tap do |e|
+      e.each(&block) if block_given?
+    end
   end
 
-  def each_sale
+  def each_sale(&block)
     Enumerator.new do |yielder|
-      bandcamp_sales.find_each { |v| yielder << v }
-      bandcamp_pledges.find_each { |v| yielder << v }
-      distrokid_sales.find_each { |v| yielder << v }
-      iam8bit_sales.find_each { |v| yielder << v }
-      patreon_sales.find_each { |v| yielder << v }
+      [bandcamp_sales,
+       bandcamp_pledges,
+       distrokid_sales,
+       iam8bit_sales, patreon_sales].each do |c|
+        c.find_each { |v| yielder << v }
+      end
     end.tap do |e|
-      e.each { |v| yield v } if block_given?
+      e.each(&block) if block_given?
     end
   end
 
