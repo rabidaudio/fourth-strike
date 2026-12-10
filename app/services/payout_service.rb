@@ -92,7 +92,7 @@ module PayoutService
 
   def payout_item_request(payout)
     {
-      amount: PaypalApi.serialize_money(payout.amount),
+      amount: PaypalApi.serialize_money(payout.amount.round),
       receiver: payout.payee.paypal_account,
       sender_item_id: payout.id,
       purpose: 'NON_GOODS_OR_SERVICES'

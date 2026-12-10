@@ -62,13 +62,14 @@
 
   function select(selectedPayee) {
     payee.value = selectedPayee
+    searchValue.value = `${selectedPayee.name} / ${selectedPayee.fsn}`
     searchResults.value = []
     isDirty.value = false
   }
 
   // load if set from props
   if (props.name && props.fsn) {
-    select(props)
+    select({ name: props.name, fsn: props.fsn })
   }
 
   // reload if changes externally

@@ -10,7 +10,12 @@ class PayoutsController < ApplicationController
   end
 
   def new
-    @payout = Payout.new(payee_id: params[:payee_id], paid_at: Time.zone.today)
+    @payout = Payout.new(
+      payee_id: params[:payee_id],
+      paid_at: Time.zone.today,
+      note: params[:note],
+      paypal_transaction_id: params[:paypal_transaction_id]
+    )
     restore_changes!(@payout)
   end
 
