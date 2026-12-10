@@ -31,7 +31,7 @@ module Product
       [Album, Track, Merch].each do |c|
         c.find_each { |v| yielder << v }
       end
-    end.tap do |e|
+    end.tap do |e| # rubocop:disable Style/MultilineBlockChain
       e.each(&block) if block_given?
     end
   end
@@ -44,7 +44,7 @@ module Product
        iam8bit_sales, patreon_sales].each do |c|
         c.find_each { |v| yielder << v }
       end
-    end.tap do |e|
+    end.tap do |e| # rubocop:disable Style/MultilineBlockChain
       e.each(&block) if block_given?
     end
   end

@@ -50,7 +50,8 @@ class MarkSigfigsAsPaidUp < ActiveRecord::Migration[8.0]
           payee: r[:payee],
           amount: settle_amount.round,
           paid_at: sigfigs_end,
-          note: 'Settlement of outstanding sigfigs dues was handled separately in 2023, this marks those earnings as paid.'
+          note: 'Settlement of outstanding sigfigs dues was handled separately in 2023, ' \
+                'this marks those earnings as paid.'
         )
       end
     end
@@ -58,7 +59,10 @@ class MarkSigfigsAsPaidUp < ActiveRecord::Migration[8.0]
 
   def down
     ActiveRecord::Base.transaction do
-      Payout.where!(note: 'Settlement of outstanding sigfigs dues was handled separately in 2023, this marks those earnings as paid.').find_each(&:destroy!)
+      Payout.where!(
+        note: 'Settlement of outstanding sigfigs dues was handled separately in 2023, ' \
+              'this marks those earnings as paid.'
+      ).find_each(&:destroy!)
     end
   end
 end

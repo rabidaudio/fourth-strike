@@ -6,10 +6,16 @@ module PayoutService
   extend self
 
   def send_due_payouts!(payees = Payee.all, note: nil, request_id: nil, payout_threshold: Payout.payout_at)
-    now = Time.zone.now
-    request_id ||= "#{now.strftime('%Y%m%d%H%M%S')}_#{SecureRandom.base64(6)}"
-    payout_data = payout_data(payees, payout_threshold)
+    payees_and_amounts = due_for_payouts(payees, payout_threshold)
+    send_specific_payouts!(payees_and_amounts, note: note, request_id: request_id)
+  end
+
+  def send_specific_payouts!(payees_and_amounts, note: nil, request_id: nil)
+    payout_data = payout_data(payees_and_amounts, note)
     return if payout_data.empty?
+
+    now = payout_data.first[:paid_at]
+    request_id ||= "#{now.strftime('%Y%m%d%H%M%S')}_#{SecureRandom.base64(6)}"
 
     batch_id = create!(payout_data, note, request_id)
     update_payouts!(batch_id)
@@ -61,15 +67,27 @@ module PayoutService
     end
   end
 
-  def payout_data(payees, payout_threshold, note)
-    now = Time.zone.now
+  def due_for_payouts(payees, payout_threshold)
     payees.not_org.find_each.map do |p|
       next if p.opted_out_of_royalties?
       next if p.paypal_account.blank?
       next unless p.balance >= payout_threshold
 
-      { payee: p, amount: p.balance, note: note, paid_at: now }
+      [payee, p.balance]
     end.compact
+  end
+
+  def payout_data(payee_amounts, note)
+    now = Time.zone.now
+    payee_amounts.map do |p, amount|
+      raise StandardError, "Payee #{p} opted out of royalties" if p.opted_out_of_royalties?
+      raise StandardError, "Payee #{p} has no payment info" if p.paypal_account.blank?
+
+      amount = payee.balance if amount.nil?
+      raise StandardError, "Non-positive amount: #{amount.format}" unless amount.positive?
+
+      { payee: p, amount: amount, note: note, paid_at: now }
+    end
   end
 
   def payout_item_request(payout)

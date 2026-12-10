@@ -101,7 +101,7 @@ section.section id="royalties"
                 a href=merch_path(merch) = merch.name
               td = @payee.royalties_owed_for(merch).round.format
 
-- unless @payee.charity?
+- unless @payee.charity? || @payee.rendered_services.empty?
   section.section id="services_rendered"
     h2.is-size-3 Services Rendered
 
@@ -110,9 +110,10 @@ section.section id="royalties"
 section.section id="payouts"
   h2.is-size-3 Payouts
 
-  p
-    a.button.m-1.is-primary href=new_payout_path(payee_id: @payee.id)
-      span Pay
+  - if admin?
+    p
+      a.button.m-1.is-primary href=new_payout_path(payee_id: @payee.id)
+        span Pay
 
   table.table
     thead
@@ -121,6 +122,7 @@ section.section id="payouts"
         th Paid
         th
         th Paypal Transaction ID
+        th Notes
     tbody
       - @payee.payouts.order(paid_at: :desc).each do |payout|
         tr
@@ -136,3 +138,5 @@ section.section id="payouts"
           td
             - if payout.paypal_transaction_id
               code = payout.paypal_transaction_id
+          td
+            pre = payout.note

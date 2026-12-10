@@ -33,10 +33,10 @@ class PaypalApi
     get("/v1/payments/payouts/#{batch_id}")
   end
 
-  def self.serialize_money(_money)
+  def self.serialize_money(money)
     {
-      currency: payout.amount.currency.iso_code,
-      value: payout.amount.to_f
+      currency: money.currency.iso_code,
+      value: money.to_f
     }
   end
 

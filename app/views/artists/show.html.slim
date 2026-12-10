@@ -38,6 +38,6 @@ section.section
           td
             a href=merch_index_path(artist: contribution.track.album.artist_name) = contribution.track.album.artist_name
 
-- if admin? #|| current_user&.artist == @artist
+- if admin? || current_user&.artist == @artist
   - @payee = @artist.payee
   = render 'payees/info'
