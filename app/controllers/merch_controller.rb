@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 class MerchController < ApplicationController
-  before_action :raise_unless_admin!
+  before_action :raise_unless_logged_in!
+  before_action :raise_unless_admin!, except: [:show]
 
   def index
     @merch = Merch.order(id: :desc)

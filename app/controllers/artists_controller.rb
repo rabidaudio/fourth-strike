@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class ArtistsController < ApplicationController
-  before_action :raise_unless_logged_in!, except: :show
+  before_action :raise_unless_admin_or_self!, except: :show
 
   def show
     @artist = Artist.find(params[:id])
@@ -32,7 +32,6 @@ class ArtistsController < ApplicationController
   def update
     ActiveRecord::Base.transaction do
       @artist = Artist.find(params[:id])
-
       @artist.update!(artist_params)
       @artist.payee.update!(payee_params) if payee_params.present?
     end
@@ -45,6 +44,12 @@ class ArtistsController < ApplicationController
   end
 
   private
+
+  def raise_unless_admin_or_self!
+    @artist = Artist.find(params[:id])
+
+    raise_unless_admin! unless @artist == current_user.artist
+  end
 
   def artist_params
     params.expect(artist: [:name, :discord_handle, :credit, :contact_info, :bio,

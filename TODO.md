@@ -34,8 +34,8 @@ Anyone wanting royalties or credit corrections after Jan 1 talks to the LLC
       $20,534.61 outstanding to artists with a paypal account that has been confirmed during the contacting process
 
 == EARLY DEC ==
-  - Script to update/confirm data with spreadsheet
-  - code script to generate payments
+  - ✅ Script to update/confirm data with spreadsheet
+  - ✅ code script to generate payments
 
 
 

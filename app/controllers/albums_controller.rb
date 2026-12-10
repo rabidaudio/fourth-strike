@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class AlbumsController < ApplicationController
-  before_action :raise_unless_logged_in!, except: [:index, :show]
+  before_action :raise_unless_admin!, except: [:index, :show]
 
   def index
     @albums = Album.order(release_date: :desc)
