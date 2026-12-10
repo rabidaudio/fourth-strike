@@ -15,9 +15,7 @@ section.section
         .field
           label.label.is-required Amount
           .control
-            - amount = params[:amount] ? params[:amount].to_money : 0.to_money
-            - money_props = {cents: amount.cents, currency: amount.currency.iso_code}
-            div vue-component="MoneyField" props=money_props.merge(name: "payout[amount]").to_json
+            div vue-component="MoneyField" props={name: "payout[amount]", cents: @payout.amount_cents, currency: @payout.amount_currency}.to_json
         
         = bulma_field(f, :text_field, @payout, :paid_at, label: 'Paid On', required: true, type: 'date')
         
