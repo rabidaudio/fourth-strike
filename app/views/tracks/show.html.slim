@@ -30,8 +30,9 @@ p
       .block
         a.button href=edit_contributions_path(product_type: 'track', product_id: @track.id) Edit Contributions
 
-  .column
-    = render 'contributions/splits_for_product', product: @track
+  - if admin?
+    .column
+      = render 'contributions/splits_for_product', product: @track
 
 - if @track.lyrics
   pre.lyrics = @track.lyrics
